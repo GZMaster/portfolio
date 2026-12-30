@@ -101,7 +101,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## Portfolio: GitHub data & environment
 
 - **`npm run build`** runs `prebuild` first, which executes `scripts/fetchGitHub.ts` and writes fresh data to `src/data/github.json`. Set **`GITHUB_TOKEN`** (classic fine-grained PAT with `public_repo` or read-only metadata) on Vercel / CI for higher rate limits; unauthenticated requests are capped at 60/hour per IP.
-- **`VITE_SITE_URL`** — canonical origin for Open Graph, Twitter, JSON-LD, `robots.txt`, and `sitemap.xml` (default `https://gzmaster.dev`).
+- **`VITE_SITE_URL`** — canonical origin for Open Graph, Twitter, JSON-LD, `robots.txt`, and `sitemap.xml` (defaults to the production domain Vercel provides at build time). Set it if you add a custom domain.
 - **`VITE_CONTACT_EMAIL`** — optional; when set, the Contact section uses `mailto:` for the primary button. Otherwise it links to RetroDevs.
 - **`VITE_GITHUB_USERNAME`** — optional; used in JSON-LD `sameAs` (default `GZMaster`).
 - **`VITE_TWITTER_HANDLE`** — optional; injects `twitter:site` and `twitter:creator` on build (with or without `@`).
@@ -109,8 +109,8 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 - **Résumé (PDF)** — keep [`public/daniel-ohiosumua-resume.pdf`](public/daniel-ohiosumua-resume.pdf) in sync with your latest CV (same file the site offers for download). Structured copy for the UI and SEO lives in [`src/data/resume.ts`](src/data/resume.ts) — update names, dates, bullets, and `projectLinks` when your experience changes.
 - **Favicon** — custom SVG at [`public/favicon.svg`](public/favicon.svg) (dark tile + “DO” monogram in RetroDevs purple gradient). Swap the file or edit [`index.html`](index.html) if you add `favicon.ico` / PNG sizes for older clients.
 
-- **`index.html` is rewritten on each `vite build`**: dynamic `<title>`, meta description (from GitHub bio when present, trimmed to ~158 characters), `author`, `robots`, `theme-color`, canonical URL, `hreflang` (`en` + `x-default`), Open Graph + Twitter tags (including `og:image:alt`), and optional verification / Twitter meta from the env vars above.
-- **JSON-LD** (`WebSite`, `WebPage`, `Person` with `sameAs` for GitHub + RetroDevs) is embedded for rich results.
+- **`index.html` is rewritten on each `vite build`**: `<title>` and meta description (`seoTitle` and `seoDescription` in `src/data/resume.ts`), `author`, `robots`, `theme-color`, canonical URL, Open Graph + Twitter tags (including `og:image:alt`), and optional verification / Twitter meta from the env vars above.
+- **JSON-LD** (`WebSite`, `ProfilePage`, `Person`, and an `ItemList` of projects) is embedded for rich results.
 - **`dist/robots.txt`** and **`dist/sitemap.xml`** are emitted on build. Submit the sitemap in [Google Search Console](https://search.google.com/search-console) and Bing Webmaster Tools after deploy.
 
 ## Vercel Web Analytics

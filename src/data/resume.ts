@@ -29,6 +29,10 @@ export interface ResumeData {
   handle: string;
   headline: string;
   summary: string;
+  /** Follows the name in the page title; keep the full title under ~60 characters */
+  seoTitle: string;
+  /** Search result and link preview text; keep under ~158 characters */
+  seoDescription: string;
   email: string;
   phone: string;
   location: string;
@@ -49,6 +53,9 @@ export const resume: ResumeData = {
     "Full-stack engineer shipping Next.js, Adonis.js, and React Native products — software developer at RetroDevs.",
   summary:
     "I design and deliver scalable web and mobile platforms: multi-tenant SaaS, ERP/OMS, and integrations with a focus on performance, clear UX, and maintainable backends. Based in Lagos; working remotely with teams worldwide.",
+  seoTitle: "Full-Stack & Mobile Developer in Lagos",
+  seoDescription:
+    "Daniel Ohiosumua is a full-stack and mobile developer in Lagos, Nigeria, building web and mobile apps with Next.js, React Native, and Adonis.js.",
   email: "retrodevstechnology@gmail.com",
   phone: "+2348052026709",
   location: "Lagos, Nigeria",

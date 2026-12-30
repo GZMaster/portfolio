@@ -3,10 +3,23 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import { loadEnv } from "vite";
+import { projectGroups } from "./src/data/projects";
 import { resume } from "./src/data/resume";
+import { skillNames } from "./src/data/skill-names";
 
 /** Project root (this file lives next to `vite.config.ts`). */
 const DIR = path.dirname(fileURLToPath(import.meta.url));
+
+/** Used only when neither VITE_SITE_URL nor Vercel's own URL is available. */
+const FALLBACK_SITE_URL = "https://portfolio-gzmasters-projects.vercel.app";
+
+/** Custom domain if set, otherwise the production domain Vercel exposes at build time. */
+function resolveSiteUrl(env: Record<string, string>): string {
+  const custom = env.VITE_SITE_URL?.trim();
+  const vercel = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const url = custom || (vercel ? `https://${vercel}` : FALLBACK_SITE_URL);
+  return url.replace(/\/+$/, "");
+}
 
 interface GitHubProfile {
   name: string | null;
@@ -47,70 +60,106 @@ function escapeHtmlAttr(value: string): string {
     .replace(/>/g, "&gt;");
 }
 
-function trimForMetaDescription(text: string, maxLen: number): string {
-  const t = text.replace(/\s+/g, " ").trim();
-  if (t.length <= maxLen) return t;
-  const cut = t.slice(0, maxLen);
-  const lastSpace = cut.lastIndexOf(" ");
-  return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
-}
-
-function isoDateForSitemap(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return new Date().toISOString().slice(0, 10);
-  return d.toISOString().slice(0, 10);
-}
-
 function buildJsonLd(params: {
   siteUrl: string;
-  displayName: string;
-  alternateName: string;
+  title: string;
   description: string;
-  image: string;
+  personImage: string;
+  ogImage: string;
   sameAs: string[];
+  dateModified: string;
 }): string {
-  const { siteUrl, displayName, alternateName, description, image, sameAs } =
-    params;
+  const { siteUrl, title, description, personImage, ogImage, sameAs } = params;
+  const personId = `${siteUrl}/#person`;
+  const projects = projectGroups.flatMap((group) => group.projects);
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
-        url: siteUrl,
-        name: `${displayName} — Portfolio`,
+        url: `${siteUrl}/`,
+        name: resume.fullName,
         description,
         inLanguage: "en-US",
-        publisher: { "@id": `${siteUrl}/#person` },
+        publisher: { "@id": personId },
       },
       {
-        "@type": "WebPage",
+        "@type": "ProfilePage",
         "@id": `${siteUrl}/#webpage`,
         url: `${siteUrl}/`,
-        name: `${displayName} — Portfolio`,
+        name: title,
         description,
+        dateModified: params.dateModified,
         isPartOf: { "@id": `${siteUrl}/#website` },
-        about: { "@id": `${siteUrl}/#person` },
+        mainEntity: { "@id": personId },
+        primaryImageOfPage: { "@type": "ImageObject", url: ogImage },
         inLanguage: "en-US",
       },
       {
         "@type": "Person",
-        "@id": `${siteUrl}/#person`,
-        name: displayName,
-        alternateName,
-        url: siteUrl,
-        image: { "@type": "ImageObject", url: image },
-        sameAs,
-        jobTitle: "Full-stack developer",
+        "@id": personId,
+        name: resume.fullName,
+        alternateName: resume.handle,
+        url: `${siteUrl}/`,
+        image: personImage,
+        description: resume.summary,
+        jobTitle: "Full-stack and mobile developer",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Lagos",
+          addressCountry: "NG",
+        },
         worksFor: {
           "@type": "Organization",
           name: "RetroDevs",
           url: "https://www.retrodevs.com",
         },
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: resume.education.institution,
+        },
+        knowsAbout: skillNames,
+        sameAs,
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${siteUrl}/#projects`,
+        name: "Projects",
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "CreativeWork",
+            name: project.name,
+            url: project.url,
+            description: project.description,
+            image: `${siteUrl}${project.image.src}`,
+          },
+        })),
       },
     ],
   };
   return JSON.stringify(graph).replace(/</g, "\\u003c");
+}
+
+/** Plain content for crawlers and link tools that don't run JavaScript. */
+function buildNoscript(): string {
+  const text = escapeHtmlAttr;
+  const jobs = resume.experiences
+    .map(
+      (job) =>
+        `<li>${text(job.role)}, ${text(job.company)} (${text(job.period)}): ${text(job.summary)}</li>`,
+    )
+    .join("");
+  const projects = projectGroups
+    .flatMap((group) => group.projects)
+    .map(
+      (project) =>
+        `<li><a href="${text(project.url)}">${text(project.name)}</a>: ${text(project.description)}</li>`,
+    )
+    .join("");
+  return `<h1>${text(resume.fullName)}</h1><p>${text(resume.headline)}</p><p>${text(resume.summary)}</p><h2>Experience</h2><ul>${jobs}</ul><h2>Projects</h2><ul>${projects}</ul><p><a href="${text(resume.publicResumePath)}">Résumé (PDF)</a> | <a href="mailto:${text(resume.email)}">${text(resume.email)}</a></p>`;
 }
 
 function optionalVerificationMeta(env: Record<string, string>): string {
@@ -138,8 +187,8 @@ function optionalTwitterSiteMeta(handle: string | undefined): string {
 
 export function portfolioSeoPlugin(mode: string): Plugin {
   const env = loadEnv(mode, process.cwd(), "") as Record<string, string>;
-  const siteUrlRaw = env.VITE_SITE_URL?.trim() || "https://gzmaster.dev";
-  const siteUrl = siteUrlRaw.replace(/\/$/, "");
+  const siteUrl = resolveSiteUrl(env);
+  const today = new Date().toISOString().slice(0, 10);
   const githubUsername = env.VITE_GITHUB_USERNAME?.trim() || "GZMaster";
   const githubUrl = `https://github.com/${githubUsername}`;
   const twitterHandle = env.VITE_TWITTER_HANDLE?.trim();
@@ -147,52 +196,36 @@ export function portfolioSeoPlugin(mode: string): Plugin {
   return {
     name: "portfolio-seo",
     transformIndexHtml(html: string) {
-      const data = readGithubData();
-      const p = data.profile;
-      const displayName = resume.fullName;
-      const baseBio =
-        p.bio?.trim() ||
-        resume.summary ||
-        "Full-stack developer and AI engineer at RetroDevs — shipping web apps, AI integrations, and open source.";
-      const descriptionPlain = trimForMetaDescription(baseBio, 158);
-      const description = escapeHtmlAttr(descriptionPlain);
-      const pageTitle = escapeHtmlAttr(
-        `${displayName} — Full-stack developer | Portfolio`,
-      );
-      const ogTitle = escapeHtmlAttr(`${displayName} — Portfolio`);
-      const ogDescription = description;
-      const image = p.avatar_url || `${siteUrl}/vite.svg`;
-
-      const ogSiteName = escapeHtmlAttr(`${displayName} — Portfolio`);
+      const title = `${resume.fullName} | ${resume.seoTitle}`;
+      const ogImage = `${siteUrl}/og-image.png`;
+      const pageTitle = escapeHtmlAttr(title);
+      const description = escapeHtmlAttr(resume.seoDescription);
 
       const jsonLd = buildJsonLd({
         siteUrl,
-        displayName,
-        alternateName: resume.handle,
-        description: trimForMetaDescription(baseBio, 300),
-        image,
-        sameAs: [
-          githubUrl,
-          resume.linkedinUrl,
-          resume.instagramUrl,
-          "https://www.retrodevs.com",
-        ],
+        title,
+        description: resume.seoDescription,
+        personImage: readGithubData().profile.avatar_url,
+        ogImage,
+        sameAs: [githubUrl, resume.linkedinUrl, resume.instagramUrl],
+        dateModified: today,
       });
 
       return html
         .replaceAll("__SITE_URL__", escapeHtmlAttr(siteUrl))
-        .replaceAll("__AUTHOR_NAME__", escapeHtmlAttr(displayName))
-        .replaceAll("__OG_SITE_NAME__", ogSiteName)
+        .replaceAll("__AUTHOR_NAME__", escapeHtmlAttr(resume.fullName))
+        .replaceAll("__OG_SITE_NAME__", escapeHtmlAttr(resume.fullName))
         .replaceAll("__PAGE_TITLE__", pageTitle)
         .replaceAll("__META_DESCRIPTION__", description)
-        .replaceAll("__OG_TITLE__", ogTitle)
-        .replaceAll("__OG_DESCRIPTION__", ogDescription)
-        .replaceAll("__OG_IMAGE__", escapeHtmlAttr(image))
+        .replaceAll("__OG_TITLE__", pageTitle)
+        .replaceAll("__OG_DESCRIPTION__", description)
+        .replaceAll("__OG_IMAGE__", escapeHtmlAttr(ogImage))
         .replaceAll(
           "__OG_IMAGE_ALT__",
-          escapeHtmlAttr(`${displayName} profile photo`),
+          pageTitle,
         )
-        .replaceAll("__STRUCTURED_DATA__", jsonLd)
+        .replaceAll("__STRUCTURED_DATA__", () => jsonLd)
+        .replaceAll("__NOSCRIPT_CONTENT__", () => buildNoscript())
         .replaceAll("__VERIFICATION_META__", optionalVerificationMeta(env))
         .replaceAll(
           "__TWITTER_SITE_META__",
@@ -203,16 +236,11 @@ export function portfolioSeoPlugin(mode: string): Plugin {
       const outDir = options.dir;
       if (!outDir) return;
 
-      const data = readGithubData();
-      const lastmod = isoDateForSitemap(data.profile.updated_at);
-
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${siteUrl}/</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>${today}</lastmod>
   </url>
 </urlset>
 `;

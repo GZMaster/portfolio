@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>__PAGE_TITLE__</title>
   <meta name="description" content="__META_DESCRIPTION__" />
@@ -12,8 +12,6 @@
   <meta name="author" content="__AUTHOR_NAME__" />
   <meta name="theme-color" content="#0a0a0f" />
   <link rel="canonical" href="__SITE_URL__/" />
-  <link rel="alternate" hreflang="en" href="__SITE_URL__/" />
-  <link rel="alternate" hreflang="x-default" href="__SITE_URL__/" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
   <meta property="og:type" content="website" />
@@ -23,12 +21,16 @@
   <meta property="og:description" content="__OG_DESCRIPTION__" />
   <meta property="og:url" content="__SITE_URL__/" />
   <meta property="og:image" content="__OG_IMAGE__" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="__OG_IMAGE_ALT__" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="__OG_TITLE__" />
   <meta name="twitter:description" content="__OG_DESCRIPTION__" />
   <meta name="twitter:image" content="__OG_IMAGE__" />
+  <meta name="twitter:image:alt" content="__OG_IMAGE_ALT__" />
   __TWITTER_SITE_META__
   __VERIFICATION_META__
   <script type="application/ld+json">
@@ -37,7 +39,8 @@ __STRUCTURED_DATA__
 </head>
 
 <body>
-  <main id="root"></main>
+  <div id="root"></div>
+  <noscript>__NOSCRIPT_CONTENT__</noscript>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
