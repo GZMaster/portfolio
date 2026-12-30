@@ -104,7 +104,7 @@ export function Hero() {
             phrases={[
               "Full-Stack Developer",
               "AI Engineer",
-              "Founder of RetroDevs",
+              "Developer at RetroDevs",
               "Open Source Builder",
             ]}
           />

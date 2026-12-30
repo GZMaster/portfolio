@@ -25,7 +25,7 @@ function readGithubData(): GitHubFile {
   const fallback: GitHubFile = {
     profile: {
       name: "GZMaster",
-      bio: "Full-stack developer, AI engineer, and founder of RetroDevs.",
+      bio: "Full-stack developer and AI engineer at RetroDevs.",
       avatar_url: "https://avatars.githubusercontent.com/u/9919?v=4",
       public_repos: 0,
       updated_at: new Date().toISOString(),
@@ -153,11 +153,11 @@ export function portfolioSeoPlugin(mode: string): Plugin {
       const baseBio =
         p.bio?.trim() ||
         resume.summary ||
-        "Full-stack developer, AI engineer, and founder of RetroDevs — shipping web apps, AI integrations, and open source.";
+        "Full-stack developer and AI engineer at RetroDevs — shipping web apps, AI integrations, and open source.";
       const descriptionPlain = trimForMetaDescription(baseBio, 158);
       const description = escapeHtmlAttr(descriptionPlain);
       const pageTitle = escapeHtmlAttr(
-        `${displayName} — Full-stack developer & founder | Portfolio`,
+        `${displayName} — Full-stack developer | Portfolio`,
       );
       const ogTitle = escapeHtmlAttr(`${displayName} — Portfolio`);
       const ogDescription = description;

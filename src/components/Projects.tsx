@@ -1,14 +1,8 @@
-import githubData from "@/data/github.json";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { projectGroups } from "@/data/projects";
 import { cn } from "@/lib/utils";
-import type { GitHubData } from "@/types/github";
 import { motion, useReducedMotion } from "framer-motion";
-import { useMemo, useState } from "react";
-
-const data = githubData as GitHubData;
-
-const INITIAL_VISIBLE = 9;
 
 const gridVariants = {
   hidden: { opacity: 0 },
@@ -33,17 +27,8 @@ const cardReduced = {
 };
 
 export function Projects() {
-  const { repos } = data;
-  const [showAll, setShowAll] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const item = shouldReduceMotion ? cardReduced : cardVariants;
-
-  const visibleRepos = useMemo(() => {
-    if (showAll) return repos;
-    return repos.slice(0, INITIAL_VISIBLE);
-  }, [repos, showAll]);
-
-  const hasMore = repos.length > INITIAL_VISIBLE;
 
   return (
     <ScrollReveal
@@ -52,39 +37,38 @@ export function Projects() {
     >
       <h2 className="section-heading">Projects</h2>
       <p className="text-ink-muted text-lg max-w-2xl mb-10 leading-relaxed">
-        A snapshot of what ships publicly on GitHub — pinned work first, then
-        the rest ranked by stars and recency.
+        Web and mobile products I&apos;ve worked on at Fxcareer and RetroDevs.
       </p>
 
-      <motion.div
-        className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
-        variants={gridVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ amount: 0.12, once: true }}
-      >
-        {visibleRepos.map((repo) => (
-          <motion.div key={repo.name} variants={item} className="h-full">
-            <ProjectCard repo={repo} className="h-full" />
-          </motion.div>
+      <div className="space-y-12">
+        {projectGroups.map((group) => (
+          <div key={group.company}>
+            <h3 className="text-xl font-semibold text-ink mb-5">
+              {group.company}
+            </h3>
+            <motion.div
+              className={cn(
+                "grid gap-6 grid-cols-1 sm:grid-cols-2",
+                group.projects.length > 2 && "lg:grid-cols-3",
+              )}
+              variants={gridVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ amount: 0.12, once: true }}
+            >
+              {group.projects.map((project) => (
+                <motion.div
+                  key={project.name}
+                  variants={item}
+                  className="h-full"
+                >
+                  <ProjectCard project={project} className="h-full" />
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
         ))}
-      </motion.div>
-
-      {hasMore ? (
-        <div className="flex justify-center mt-12">
-          <button
-            type="button"
-            onClick={() => setShowAll((v) => !v)}
-            className={cn(
-              "rounded-full border border-surface-border px-6 py-2.5 text-sm font-semibold",
-              "text-ink hover:border-brand-light/60 hover:text-brand-light transition-colors",
-              "bg-surface-card/60",
-            )}
-          >
-            {showAll ? "Show less" : "Load more"}
-          </button>
-        </div>
-      ) : null}
+      </div>
     </ScrollReveal>
   );
 }

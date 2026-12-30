@@ -30,6 +30,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Next.js", weight: 4 },
       { name: "SCSS", weight: 4 },
       { name: "Tailwind CSS", weight: 5 },
+      { name: "React Native", weight: 4 },
     ],
   },
   {
@@ -38,7 +39,10 @@ export const skillCategories: SkillCategory[] = [
     icon: Server,
     skills: [
       { name: "Node.js", weight: 5 },
+      { name: "Adonis.js", weight: 4 },
       { name: "Express", weight: 4 },
+      { name: "PostgreSQL", weight: 4 },
+      { name: "MongoDB", weight: 4 },
       { name: "JavaScript", weight: 5 },
       { name: "REST APIs", weight: 5 },
     ],

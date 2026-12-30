@@ -16,7 +16,7 @@ export function RetroDevs() {
             </h2>
             <p className="text-lg text-ink-muted leading-relaxed">
               RetroDevs is my freelance studio for full-stack web development,
-              AI integration, and pragmatic mobile experiences. Engagements are
+              mobile development, and AI integration. Engagements are
               structured for clear milestones, direct communication, and code
               you can own long-term.
             </p>
@@ -28,6 +28,9 @@ export function RetroDevs() {
               <li className="rounded-xl border border-white/10 bg-black/20 px-4 py-3">
                 Applied AI — chatbots, vision workflows, and glue code between
                 models and production.
+              </li>
+              <li className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 sm:col-span-2">
+                Mobile development — cross-platform apps built with React Native.
               </li>
             </ul>
           </div>

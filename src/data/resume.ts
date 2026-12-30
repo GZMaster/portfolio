@@ -46,7 +46,7 @@ export const resume: ResumeData = {
   fullName: "Daniel Ohiosumua",
   handle: "GZMaster",
   headline:
-    "Full-stack engineer shipping Next.js, Adonis.js, and React Native products — founder of RetroDevs.",
+    "Full-stack engineer shipping Next.js, Adonis.js, and React Native products — software developer at RetroDevs.",
   summary:
     "I design and deliver scalable web and mobile platforms: multi-tenant SaaS, ERP/OMS, and integrations with a focus on performance, clear UX, and maintainable backends. Based in Lagos; working remotely with teams worldwide.",
   email: "retrodevstechnology@gmail.com",
@@ -54,19 +54,19 @@ export const resume: ResumeData = {
   location: "Lagos, Nigeria",
   experiences: [
     {
-      company: "Golive",
+      company: "Fxcareer",
       location: "Remote",
       role: "Full Stack Developer",
-      period: "Feb 2024 — Present",
+      period: "Feb 2024 — Dec 2026",
       summary:
-        "Building and evolving customer-facing products with Next.js, Adonis.js, PostgreSQL, and React Native.",
+        "Built and evolved customer-facing products with Next.js, Adonis.js, PostgreSQL, and React Native.",
       highlights: [
-        "Design and ship responsive web apps with Next.js and strong UX collaboration.",
-        "Own REST APIs and server-side logic on Adonis.js with efficient PostgreSQL access.",
-        "Implement complex, org-specific features for multi-tenant workflows.",
-        "Harden and scale production systems for reliability and a smooth end-user experience.",
-        "Deliver mobile experiences with React Native aligned with the web product.",
-        "Integrate third-party services and work closely with designers on polished UI.",
+        "Designed and shipped responsive web apps with Next.js and strong UX collaboration.",
+        "Owned REST APIs and server-side logic on Adonis.js with efficient PostgreSQL access.",
+        "Implemented complex, org-specific features for multi-tenant workflows.",
+        "Hardened and scaled production systems for reliability and a smooth end-user experience.",
+        "Delivered mobile experiences with React Native aligned with the web product.",
+        "Integrated third-party services and worked closely with designers on polished UI.",
       ],
     },
     {
@@ -75,11 +75,12 @@ export const resume: ResumeData = {
       role: "Software Developer",
       period: "Jun 2022 — Present",
       summary:
-        "Consultancy delivery across e-commerce, healthcare, and logistics — full-stack ownership from design to deployment.",
+        "Consultancy delivery across e-commerce, healthcare, and logistics — web and mobile development, with full-stack ownership from design to deployment.",
       highlights: [
         "Delivered 10+ client projects on time with consistent client satisfaction.",
         "Built a scalable e-commerce stack with React, Node.js, and MongoDB.",
         "Designed and shipped an order management system (Adonis.js, PostgreSQL, React + Vite).",
+        "Provide mobile development with React Native alongside full-stack web work.",
         "Led architecture for a multi-org ERP with microservices and clear domain boundaries.",
         "Applied responsive design and agile practices (Trello, Asana, Notion, JIRA).",
       ],
@@ -91,7 +92,9 @@ export const resume: ResumeData = {
     degree: "B.Eng., Computer Engineering",
     dateLabel: "Aug 2024",
   },
-  projectLinks: [{ label: "RetroDevs", url: "https://www.retrodevs.com" }],
+  projectLinks: [
+    { label: "RetroDevs", url: "https://www.retrodevs.com" },
+  ],
   publicResumePath: "/daniel-ohiosumua-resume.pdf",
   downloadFileName: "Daniel-Ohiosumua-Resume.pdf",
   linkedinUrl: "https://www.linkedin.com/in/daniel-ohiosumua-153473330/",

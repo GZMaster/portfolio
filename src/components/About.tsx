@@ -1,4 +1,5 @@
 import githubData from "@/data/github.json";
+import { projectCount } from "@/data/projects";
 import { resume } from "@/data/resume";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatCard } from "@/components/ui/StatCard";
@@ -23,7 +24,7 @@ export function About() {
           </p>
           <p>{resume.summary}</p>
           <p>
-            As founder of{" "}
+            As a software developer at{" "}
             <a
               href="https://www.retrodevs.com"
               className="text-brand-light hover:text-ink underline-offset-4 hover:underline"
@@ -32,8 +33,9 @@ export function About() {
             >
               RetroDevs
             </a>
-            , I led client deliveries across e-commerce, healthcare, and logistics
-            before my current full-stack role at Golive. My public GitHub (
+            , I deliver client projects across e-commerce, healthcare, and
+            logistics. I also spent 2024 to 2026 as a full-stack developer at
+            Fxcareer. My public GitHub (
             <span className="font-mono text-ink-muted/90">{resume.handle}</span>
             ) is where voting systems, product experiments, and AI tooling live in
             the open.
@@ -63,8 +65,8 @@ export function About() {
             numericValue={repoFloor}
             suffix="+"
           />
-          <StatCard label="Pinned projects" numericValue={5} suffix="+" />
-          <StatCard label="Role" textValue="Founder @ RetroDevs" />
+          <StatCard label="Featured projects" numericValue={projectCount} />
+          <StatCard label="Role" textValue="Developer @ RetroDevs" />
           <StatCard
             label="Active on GitHub"
             textValue={formatRelativeUpdated(latestIso)}
